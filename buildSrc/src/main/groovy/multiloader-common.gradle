@@ -30,6 +30,7 @@ repositories {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com'
     }
+    mavenLocal()
     maven {
         name = "Khazoda"
         url = "https://maven.khazoda.com/releases"

@@ -6,9 +6,10 @@ import com.khazoda.plushables.block.BasePlushable;
 import com.khazoda.plushables.item.PlushableBlockItem;
 import com.khazoda.plushables.registry.MainRegistry;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.advancements.*;
-import net.minecraft.advancements.criterion.InventoryChangeTrigger;
-import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.advancements.predicates.ItemPredicate;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.advancements.AdvancementProvider;
@@ -61,7 +62,7 @@ public class PlushablesAdvancementProvider extends AdvancementProvider {
               false
           )
           .addCriterion("has_gold_nugget", InventoryChangeTrigger.TriggerInstance.hasItems(Items.GOLD_NUGGET))
-          .addCriterion("has_flowers", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), ItemTags.FLOWERS)))
+          .addCriterion("has_flowers", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(registries.lookupOrThrow(Registries.ITEM), ConventionalItemTags.FLOWERS)))
           .addCriterion("has_honey_bottle", InventoryChangeTrigger.TriggerInstance.hasItems(Items.HONEY_BOTTLE))
           .requirements(AdvancementRequirements.Strategy.OR)
           .rewards(AdvancementRewards.Builder.recipe(recipeKey(MainRegistry.HEART_OF_GOLD_ITEM.id())))
