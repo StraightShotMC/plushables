@@ -16,7 +16,7 @@ public class PlushableTrufflesBlock extends BasePlushable {
             .creationDate("28th October 2022")
             .build(),
         InteractionEffectBuilder.create()
-            .sound(SoundEvents.PIG_AMBIENT_BABY.value())
+            .sound(SoundEvents.BABY_PIG_SOUND_SET.ambientSound().orElseThrow())
             .volume(0.6f)
             .pitch(1.9f)
             .build());

@@ -16,7 +16,7 @@ public class PlushableBeauxBlock extends BasePlushable {
             .creationDate("18th June 2023")
             .build(),
         InteractionEffectBuilder.create()
-            .sound(SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value())
+            .sound(SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().get())
             .build());
   }
 

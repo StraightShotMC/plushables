@@ -2,9 +2,13 @@ package com.khazoda.plushables.block.plushable;
 
 import com.khazoda.plushables.block.BasePlushable;
 import com.khazoda.plushables.block.interaction.InteractionEffectBuilder;
+import com.khazoda.plushables.block.interaction.InteractionEffectData;
 import com.khazoda.plushables.block.tooltip.TooltipDataBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -19,7 +23,7 @@ public class PlushableSnowieBlock extends BasePlushable {
             .build(),
         InteractionEffectBuilder.create()
             .cooldown(20)
-            .sound(SoundEvents.SNOW_PLACE)
+                .sound(BlockSoundSets.SNOW, set -> set.placeSound().map(Holder::value).orElse(((InteractionEffectData.Sound.Event) InteractionEffectData.DEFAULT.soundEvent()).event()))
             .volume(0.75f)
             .pitch(1.15f)
             .particle(ParticleTypes.SNOWFLAKE)

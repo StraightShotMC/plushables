@@ -2,8 +2,11 @@ package com.khazoda.plushables.block.plushable;
 
 import com.khazoda.plushables.block.BasePlushable;
 import com.khazoda.plushables.block.interaction.InteractionEffectBuilder;
+import com.khazoda.plushables.block.interaction.InteractionEffectData;
 import com.khazoda.plushables.block.tooltip.TooltipDataBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -15,7 +18,7 @@ public class PlushableSnailBlock extends BasePlushable {
             .creationDate("2nd August 2023")
             .build(),
         InteractionEffectBuilder.create()
-            .sound(SoundEvents.SLIME_BLOCK_PLACE)
+            .sound(BlockSoundSets.SLIME_BLOCK, set -> set.placeSound().map(Holder::value).orElse(((InteractionEffectData.Sound.Event) InteractionEffectData.DEFAULT.soundEvent()).event()))
             .build());
   }
 

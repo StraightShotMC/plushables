@@ -2,9 +2,12 @@ package com.khazoda.plushables.block.plushable;
 
 import com.khazoda.plushables.block.BasePlushable;
 import com.khazoda.plushables.block.interaction.InteractionEffectBuilder;
+import com.khazoda.plushables.block.interaction.InteractionEffectData;
 import com.khazoda.plushables.block.tooltip.TooltipDataBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -19,7 +22,7 @@ public class PlushableStatuetteBlock extends BasePlushable {
             .build(),
         InteractionEffectBuilder.create()
             .cooldown(35)
-            .sound(SoundEvents.METAL_STEP)
+                .sound(BlockSoundSets.METAL, set -> set.stepSound().map(Holder::value).orElse(((InteractionEffectData.Sound.Event) InteractionEffectData.DEFAULT.soundEvent()).event()))
             .particle(ParticleTypes.HEART)
             .particleYOffset(0.2f)
             .particleSpread(0.1)

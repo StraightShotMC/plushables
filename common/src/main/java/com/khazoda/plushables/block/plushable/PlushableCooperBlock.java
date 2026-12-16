@@ -16,7 +16,7 @@ public class PlushableCooperBlock extends BasePlushable {
             .creationDate("17th April 2024")
             .build(),
         InteractionEffectBuilder.create()
-            .sound(SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value())
+            .sound(SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().orElseThrow())
             .build());
   }
 

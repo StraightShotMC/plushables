@@ -15,7 +15,7 @@ public class PlushableRaptorBlock extends BasePlushable {
             .creationDate("13th June 2023")
             .build(),
         InteractionEffectBuilder.create()
-            .sound(SoundEvents.WOLF_GROWL_BABY.value())
+            .sound(SoundEvents.BABY_WOLF_SOUND_SET.growlSound().orElseThrow())
             .build());
   }
 

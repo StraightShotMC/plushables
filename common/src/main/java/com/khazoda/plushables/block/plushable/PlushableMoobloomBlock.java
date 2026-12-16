@@ -18,7 +18,7 @@ public class PlushableMoobloomBlock extends BasePlushable {
             .trivia("If you love mooblooms you'll adore the Bovines and Buttercups mod")
             .build(),
         InteractionEffectBuilder.create()
-            .sound(SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).ambientSound().value())
+            .sound(SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).ambientSound().orElseThrow())
             .volume(0.35f)
             .pitch(2.5f)
             .build()

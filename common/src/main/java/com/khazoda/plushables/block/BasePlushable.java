@@ -27,6 +27,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -53,7 +54,7 @@ import org.jetbrains.annotations.Nullable;
  * block shapes.
  */
 public abstract class BasePlushable extends Block implements SimpleWaterloggedBlock, EntityBlock {
-  public static final Properties defaultSettings = Properties.of().sound(SoundType.WOOL).strength(0.1f).noOcclusion().bounceRestitution(0.33F).pushReaction(PushReaction.POPPED);
+  public static final Properties defaultSettings = Properties.of().sound(BlockSoundSets.WOOL).strength(0.1f).noOcclusion().bounceRestitution(0.33F).pushReaction(PushReaction.POPPED);
   public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
   public static final EnumProperty<Direction> ATTACHMENT = EnumProperty.create("attachment", Direction.class);
   public static final IntegerProperty ROTATION = IntegerProperty.create("rotation", 0, 3);
@@ -196,7 +197,7 @@ public abstract class BasePlushable extends Block implements SimpleWaterloggedBl
   public boolean playInteractionEffects(ServerLevel serverLevel, BlockState state, BlockPos blockPos, Entity entity) {
     boolean hasStoredItem = hasStoredItem(serverLevel, blockPos);
 
-    serverLevel.playSound(null, blockPos, effectData.soundEvent(), SoundSource.BLOCKS, effectData.soundVolume(), hasStoredItem ? effectData.soundPitch() * 0.75F : effectData.soundPitch());
+    serverLevel.playSound(null, blockPos, effectData.soundEvent().get(serverLevel), SoundSource.BLOCKS, effectData.soundVolume(), hasStoredItem ? effectData.soundPitch() * 0.75F : effectData.soundPitch());
     if (hasStoredItem) sendFluffFromServer(serverLevel, blockPos, state.getValue(ATTACHMENT));
     if (effectData.particleEffect() != null) {
       serverLevel.sendParticles(effectData.particleEffect(), blockPos.getX() + 0.5, blockPos.getY() + 0.75 + effectData.particleYOffset(), blockPos.getZ() + 0.5, effectData.particleCount(), effectData.particleSpread() * 0.5, effectData.particleSpread() * 0.5, effectData.particleSpread() * 0.5, 0);
@@ -322,7 +323,7 @@ public abstract class BasePlushable extends Block implements SimpleWaterloggedBl
    */
   @Override
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   /**

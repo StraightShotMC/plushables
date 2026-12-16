@@ -2,8 +2,11 @@ package com.khazoda.plushables.block.plushable;
 
 import com.khazoda.plushables.block.BasePlushable;
 import com.khazoda.plushables.block.interaction.InteractionEffectBuilder;
+import com.khazoda.plushables.block.interaction.InteractionEffectData;
 import com.khazoda.plushables.block.tooltip.TooltipDataBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -15,7 +18,7 @@ public class PlushableShrumpBlock extends BasePlushable {
             .creationDate("29th July 2023")
             .build(),
         InteractionEffectBuilder.create()
-            .sound(SoundEvents.BASALT_FALL)
+            .sound(BlockSoundSets.BASALT, set -> set.fallSound().map(Holder::value).orElse(((InteractionEffectData.Sound.Event) InteractionEffectData.DEFAULT.soundEvent()).event()))
             .pitch(1.15f)
             .build());
   }

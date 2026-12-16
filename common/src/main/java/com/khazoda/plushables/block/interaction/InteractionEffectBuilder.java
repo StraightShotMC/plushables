@@ -1,12 +1,16 @@
 package com.khazoda.plushables.block.interaction;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class InteractionEffectBuilder {
-  private SoundEvent soundEvent = InteractionEffectData.DEFAULT.soundEvent();
+  private InteractionEffectData.Sound soundEvent = InteractionEffectData.DEFAULT.soundEvent();
   private float soundVolume = InteractionEffectData.DEFAULT.soundVolume();
   private float soundPitch = InteractionEffectData.DEFAULT.soundPitch();
   private ParticleOptions particleEffect = InteractionEffectData.DEFAULT.particleEffect();
@@ -21,12 +25,20 @@ public class InteractionEffectBuilder {
   }
 
   public InteractionEffectBuilder sound(Supplier<SoundEvent> supplier) {
-    soundEvent = supplier.get();
+    soundEvent = new InteractionEffectData.Sound.Event(supplier.get());
+    return this;
+  }
+  public InteractionEffectBuilder sound(Holder<SoundEvent> event) {
+    soundEvent = new InteractionEffectData.Sound.Event(event.value());
+    return this;
+  }
+  public InteractionEffectBuilder sound(ResourceKey<BlockSoundSet> soundSet, Function<BlockSoundSet, SoundEvent> eventGetter) {
+    soundEvent = new InteractionEffectData.Sound.BlockSoundSet(soundSet, eventGetter);
     return this;
   }
 
   public InteractionEffectBuilder sound(SoundEvent event) {
-    soundEvent = event;
+    soundEvent = new InteractionEffectData.Sound.Event(event);
     return this;
   }
 

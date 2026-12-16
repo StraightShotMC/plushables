@@ -3,7 +3,9 @@ package com.khazoda.plushables.block.plushable;
 import com.khazoda.plushables.block.BasePlushable;
 import com.khazoda.plushables.block.interaction.InteractionEffectBuilder;
 import com.khazoda.plushables.block.tooltip.TooltipDataBuilder;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.animal.feline.CatSoundVariants;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -15,7 +17,7 @@ public class PlushableZiggyBlock extends BasePlushable {
             .creationDate("17th April 2024")
             .build(),
         InteractionEffectBuilder.create()
-            .sound(SoundEvents.CAT_PURREOW_BABY.value())
+                .sound(SoundEvents.CAT_SOUNDS.get(CatSoundVariants.SoundSet.CLASSIC).babySounds().purreowSound().orElseThrow())
             .build());
   }
 

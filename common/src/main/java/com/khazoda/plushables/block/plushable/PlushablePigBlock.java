@@ -3,7 +3,9 @@ package com.khazoda.plushables.block.plushable;
 import com.khazoda.plushables.block.BasePlushable;
 import com.khazoda.plushables.block.interaction.InteractionEffectBuilder;
 import com.khazoda.plushables.block.tooltip.TooltipDataBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Util;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -15,11 +17,11 @@ public class PlushablePigBlock extends BasePlushable {
             .artist("Khazoda")
             .creationDate("21st October 2022")
             .build(),
-        InteractionEffectBuilder.create()
-            .sound(SoundEvents.PIG_AMBIENT_BABY.value())
-            .volume(0.6f)
-            .pitch(1.1f)
-            .build());
+            InteractionEffectBuilder.create()
+                    .volume(0.6f)
+                    .pitch(1.1f)
+                    .sound(SoundEvents.BABY_PIG_SOUND_SET.ambientSound().orElseThrow().value()).build()
+    );
   }
 
   @Override
